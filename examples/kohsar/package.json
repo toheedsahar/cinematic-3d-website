@@ -1,0 +1,8 @@
+{
+  "name": "kohsar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node serve.mjs" },
+  "dependencies": { "three": "0.186.1" }
+}

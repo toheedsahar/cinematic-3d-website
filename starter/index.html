@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shaam, furniture in evening light</title>
+    <meta
+      name="description"
+      content="Walk through a glass pavilion at dusk and see one lounge chair from every side, in four colours."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#141a26" />
+    <meta property="og:title" content="Shaam, furniture in evening light" />
+    <meta property="og:image" content="/poster.jpg" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/poster.jpg" />
+  </head>
+  <body class="loading">
+    <!-- the poster is a real picture of the scene: it shows at once, and it stays if 3D cannot start -->
+    <picture id="poster"
+      ><source media="(max-aspect-ratio: 17/20)" srcset="/poster-tall.jpg" />
+      <img src="/poster.jpg" alt="A low glass pavilion beside a still pool at dusk, with warm light inside"
+    /></picture>
+    <canvas id="view" tabindex="0" aria-label="3D view. Drag to look around, arrow keys to walk on."></canvas>
+    <div id="shade"></div>
+
+    <header>
+      <button id="brand"></button>
+      <nav id="tabs" aria-label="Places"></nav>
+      <div id="tools">
+        <button id="night" aria-pressed="false">Night</button><button id="mesh" aria-pressed="false">3D mesh</button>
+      </div>
+    </header>
+
+    <main id="words" aria-live="polite">
+      <h1 id="title">One room, one chair, one evening</h1>
+      <p id="line">Shaam shows a single piece at a time, in the light it was made for.</p>
+      <div id="product" hidden>
+        <p id="cost"><b id="price"></b> <span id="unit"></span></p>
+        <div id="pickers">
+          <div id="chips" role="group" aria-label="Colour"></div>
+          <span id="colour"></span>
+        </div>
+      </div>
+      <div id="dock"></div>
+    </main>
+
+    <div id="split" hidden>
+      <input
+        id="cut"
+        type="range"
+        min="4"
+        max="96"
+        value="50"
+        aria-label="Move the line between bare triangles and the finished picture"
+      /><span class="left">Bare 3D mesh</span><span class="right">Finished picture</span><i></i>
+    </div>
+    <p id="hint" hidden></p>
+    <p id="note"></p>
+    <div id="load" role="status">
+      <div><i id="bar"></i></div>
+      <span id="percent">0%</span>
+    </div>
+    <p id="sorry" hidden>
+      The moving 3D view needs WebGL 2, and this browser did not start it. Please try a current Chrome, Edge, Firefox or Safari.
+    </p>
+    <p id="stale" hidden>The scene changed after the light was baked. Run <code>npm run bake</code></p>
+    <div id="film" aria-hidden="true"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

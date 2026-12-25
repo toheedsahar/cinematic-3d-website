@@ -1,0 +1,33 @@
+{
+  "name": "cinematic-3d-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "bake": "node tools/bake/bake.mjs",
+    "look": "node tools/look.mjs",
+    "ride": "node tools/look.mjs --ride",
+    "poster": "node tools/look.mjs --poster",
+    "check": "node tools/check.mjs",
+    "model": "node tools/model.mjs",
+    "glb": "node tools/kit-to-glb.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jost": "5.3.1",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "meshoptimizer": "1.3.0",
+    "playwright": "1.66.1",
+    "sharp": "0.35.6",
+    "vite": "8.4.6"
+  }
+}
